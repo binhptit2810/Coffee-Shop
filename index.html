@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YŪGEN COFFEE | Không gian cà phê Nhật Bản hiện đại ban đêm</title>
+  <meta name="description" content="Khám phá Yūgen Coffee - Quán cà phê phong cách Nhật Bản tối giản hiện đại về đêm với không gian Dark Luxury sang trọng, ánh sáng ấm áp và hương vị cà phê tuyệt hảo.">
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="loading">
+
+  <!-- Three.js Canvas for 3D Background -->
+  <canvas id="bg-canvas-3d"></canvas>
+
+  <!-- Custom Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Ambient Audio Indicator (Optional aesthetic) -->
+  <div class="audio-control" id="audio-btn">
+    <div class="audio-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="audio-text">SOUNDSCAPE</span>
+  </div>
+
+  <!-- Premium Loader Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <svg class="enso-svg" viewBox="0 0 100 100">
+        <circle class="enso-circle" cx="50" cy="50" r="40" />
+      </svg>
+      <h1 class="loader-logo">YŪGEN</h1>
+      <p class="loader-sub">幽玄 — Profound Beauty</p>
+      <div class="loader-bar-container">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Fixed Navigation Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <span class="logo-kanji">幽玄</span>
+        <span class="logo-text">YŪGEN</span>
+      </a>
+      <nav class="nav">
+        <a href="#intro" class="nav-link">Triết Lý</a>
+        <a href="#signature" class="nav-link">Signature</a>
+        <a href="#space" class="nav-link">Không Gian</a>
+        <a href="#menu" class="nav-link">Thực Đơn</a>
+        <a href="#booking" class="nav-link booking-highlight">Đặt Bàn</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#booking" class="btn btn-nav">RESERVE</a>
+      </div>
+      <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Navigation -->
+  <div class="mobile-nav-overlay">
+    <nav class="mobile-nav">
+      <a href="#intro" class="mobile-link">Triết Lý</a>
+      <a href="#signature" class="mobile-link">Signature</a>
+      <a href="#space" class="mobile-link">Không Gian</a>
+      <a href="#menu" class="mobile-link">Thực Đơn</a>
+      <a href="#booking" class="mobile-link">Đặt Bàn</a>
+    </nav>
+  </div>
+
+  <!-- Main Scroll Container -->
+  <main id="scroll-container">
+
+    <!-- 1. Hero Section -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-container">
+        <div class="hero-text-content">
+          <div class="hero-tag animate-item">YŪGEN NIGHT COFFEE BAR</div>
+          <h2 class="hero-title animate-item">
+            Bóng Tối <br>
+            <span class="highlight-text">Ôm Ấp Tĩnh Lặng</span>
+          </h2>
+          <p class="hero-desc animate-item">
+            Nơi hương vị tinh khiết của cà phê hòa quyện cùng làn khói, gỗ thông đen và ánh sáng lồng đèn ấm áp giữa phố đêm Tokyo.
+          </p>
+          <div class="hero-actions animate-item">
+            <a href="#booking" class="btn btn-primary">ĐẶT BÀN NGAY</a>
+            <a href="#signature" class="btn btn-secondary">KHÁM PHÁ MENU</a>
+          </div>
+        </div>
+
+        <div class="hero-visual animate-item">
+          <!-- Coffee Cup & Interactive Steam -->
+          <div class="coffee-cup-wrapper">
+            <img src="/src/assets/hero-cup.png" alt="Yūgen Specialty Coffee Cup" class="coffee-cup-img">
+            <canvas id="steam-canvas"></canvas>
+            <div class="cup-shadow"></div>
+            <div class="cup-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <span class="mouse-icon">
+          <span class="mouse-wheel"></span>
+        </span>
+        <span class="scroll-text">CUỘN ĐỂ KHÁM PHÁ</span>
+      </div>
+    </section>
+
+    <!-- 2. Intro Section -->
+    <section class="section intro-section" id="intro">
+      <div class="section-container">
+        <div class="intro-grid">
+          <div class="intro-visual-panel">
+            <div class="image-reveal-wrapper">
+              <img src="/src/assets/space-interior.png" alt="Không gian Yūgen Coffee" class="intro-img">
+              <div class="image-overlay"></div>
+            </div>
+            <div class="accent-box"></div>
+          </div>
+          <div class="intro-text-panel">
+            <div class="kanji-watermark">静寂</div> <!-- Silence -->
+            <span class="section-subtitle">TRIẾT LÝ THIẾT KẾ & PHA CHẾ</span>
+            <h3 class="section-title">Nơi Thời Gian Trôi Chậm Lại</h3>
+            <p class="section-desc">
+              Lấy cảm hứng từ triết lý "Yūgen" của Nhật Bản – vẻ đẹp sâu lắng, bí ẩn ẩn giấu sau bóng tối và những điều chưa nói hết – chúng tôi tạo nên một nơi ẩn náu hoàn hảo sau hoàng hôn.
+            </p>
+            <p class="section-desc">
+              Mỗi hạt cà phê Specialty được lựa chọn tỉ mỉ từ các trang trại cao nguyên, rang xay theo phương pháp truyền thống kết hợp công nghệ hiện đại để giữ trọn vẹn hương vị khói ấm, gỗ khô và quả mọng chín.
+            </p>
+            <div class="features-list">
+              <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                  <h4>Cà phê Thủ công Ban đêm</h4>
+                  <p>Phục vụ từ 18:00 đến 02:00 sáng, thời điểm tinh tế nhất của các giác quan.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                  <h4>Kiến trúc Wabi-Sabi Tối giản</h4>
+                  <p>Gỗ mun đen tuyền, vách ngăn shoji hiện đại và ánh đèn nến vàng trầm.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Signature Drinks Section -->
+    <section class="section signature-section" id="signature">
+      <div class="section-container">
+        <div class="section-header center">
+          <span class="section-subtitle">ĐỘC QUYỀN YŪGEN</span>
+          <h3 class="section-title">Thức Uống Chữ Ký</h3>
+        </div>
+
+        <div class="signature-grid">
+          <!-- Card 1 -->
+          <div class="sig-card">
+            <div class="sig-card-bg"></div>
+            <div class="sig-badge">MUST TRY</div>
+            <div class="sig-num">01</div>
+            <h4 class="sig-title">Kurosumi Espresso</h4>
+            <div class="sig-kanji">黑墨エスプレッソ</div>
+            <p class="sig-desc">Sự kết hợp táo bạo giữa espresso nguyên chất đặc tính khói trầm, than tre hoạt tính hữu cơ Nhật Bản và lớp kem béo mặn nhẹ rắc bụi vàng sang trọng.</p>
+            <div class="sig-price">95,000 VND</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="sig-card featured">
+            <div class="sig-card-bg"></div>
+            <div class="sig-badge">CHEF SIGNATURE</div>
+            <div class="sig-num">02</div>
+            <h4 class="sig-title">Yugen Matcha Siphon</h4>
+            <div class="sig-kanji">幽玄抹茶サイフォン</div>
+            <p class="sig-desc">Bột matcha Uji thượng hạng được chưng cất qua bình siphon thủy tinh nóng, hòa quyện với siro gỗ sồi hun khói tạo nên hương vị bùi béo ngọt dịu đầy bí ẩn.</p>
+            <div class="sig-price">110,000 VND</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="sig-card">
+            <div class="sig-card-bg"></div>
+            <div class="sig-badge">LIMITED</div>
+            <div class="sig-num">03</div>
+            <h4 class="sig-title">Sakura Cold Brew</h4>
+            <div class="sig-kanji">桜コールドブリュー</div>
+            <p class="sig-desc">Cà phê ủ lạnh 24 giờ cùng hoa anh đào ngâm muối Kyoto, thưởng thức kèm viên đá tròn pha lê nguyên khối, giải phóng hậu vị thanh mát ngọt lành thanh tao.</p>
+            <div class="sig-price">105,000 VND</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Space Gallery Section -->
+    <section class="section space-section" id="space">
+      <div class="section-container">
+        <div class="space-split">
+          <div class="space-text">
+            <span class="section-subtitle font-accent">THE ARTISTIC SPACE</span>
+            <h3 class="section-title">Không Gian Ẩn Mình</h3>
+            <p class="section-desc">
+              Một sự pha trộn hài hòa giữa nét thô mộc Wabi-Sabi nguyên bản của Nhật Bản và kiến trúc kim loại Cyberpunk hiện đại, mang lại bầu không khí trầm mặc, huyền bí và sang trọng tuyệt đối.
+            </p>
+            
+            <div class="space-tabs">
+              <button class="space-tab-btn active" data-index="0">01. QUẦY BAR SIPHON (劇場)</button>
+              <button class="space-tab-btn" data-index="1">02. PHÒNG TATAMI TĨNH (和室)</button>
+              <button class="space-tab-btn" data-index="2">03. BAN CÔNG ENGAWA CYBER (縁側)</button>
+            </div>
+            
+            <div class="space-tab-content">
+              <div class="tab-pane active" id="pane-0">
+                <p>Nơi màn trình diễn ánh sáng và nhiệt độ bắt đầu. Bạn có thể trò chuyện trực tiếp cùng Barista dưới ánh đèn pha chế vàng ấm chiếu thẳng xuống mặt đá bazan nguyên khối mát lạnh.</p>
+              </div>
+              <div class="tab-pane" id="pane-1">
+                <p>Các gian phòng riêng tư yên tĩnh trải chiếu tatami cói thơm tự nhiên, bàn gỗ tuyết tùng thấp, xung quanh là sương mù nhẹ luân chuyển và các bình phong shoji mờ ảo che chắn.</p>
+              </div>
+              <div class="tab-pane" id="pane-2">
+                <p>Hàng hiên ngoài trời đón gió đêm mát lành, kết hợp các vách kính tương lai phản chiếu sắc đèn neon thành phố mờ ảo qua làn sương phun tinh thể nước thanh mát.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-visual">
+            <div class="space-img-container">
+              <img src="/src/assets/signature-siphon.png" alt="Quầy bar Siphon" class="space-main-img active" id="space-img-0">
+              <img src="/src/assets/space-interior.png" alt="Phòng Tatami" class="space-main-img" id="space-img-1">
+              <img src="/src/assets/dessert-wagashi.png" alt="Hàng hiên Engawa" class="space-main-img" id="space-img-2">
+              <div class="space-img-glow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Curated Menu Section -->
+    <section class="section menu-section" id="menu">
+      <div class="section-container">
+        <div class="section-header center">
+          <span class="section-subtitle">CURATED SELECTION</span>
+          <h3 class="section-title">Thực Đơn Đêm Yūgen</h3>
+        </div>
+
+        <div class="menu-layout">
+          <!-- Left Column: Drinks -->
+          <div class="menu-column">
+            <h4 class="menu-category-title">Bản Nhạc Cà Phê & Trà</h4>
+            
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">V60 Ethiopia Sidamo</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">85k</span>
+              </div>
+              <p class="menu-item-desc">Hương chanh cam thanh thoát, nhài thơm nhẹ nhàng, ủ lạnh hoặc nóng.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Smoked Wood Latte</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">90k</span>
+              </div>
+              <p class="menu-item-desc">Espresso pha sữa tươi thanh trùng kết hợp siro sồi hun khói trực tiếp tại quầy.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Hojicha Hạt Dẻ Đốt</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">80k</span>
+              </div>
+              <p class="menu-item-desc">Trà rang Nhật Bản thơm nồng, sữa hạt dẻ bùi béo và đường nâu đốt cháy xém mặt.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Kyoto Matcha Uji Trắng</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">85k</span>
+              </div>
+              <p class="menu-item-desc">Matcha nguyên bản đánh chổi tre truyền thống rót trên sữa lạnh không đường.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Sweets & Dessert -->
+          <div class="menu-column">
+            <h4 class="menu-category-title">Wagashi & Tráng Miệng</h4>
+
+            <div class="menu-showcase-box">
+              <div class="menu-showcase-img-wrap">
+                <img src="/src/assets/dessert-wagashi.png" alt="Wagashi ngọt ngào Nhật Bản" class="menu-showcase-img">
+              </div>
+              <div class="menu-showcase-details">
+                <h5>Wagashi Nghệ Thuật Theo Mùa</h5>
+                <p>Mỗi miếng bánh được người thợ thủ công nhào nặn cầu kỳ, thể hiện vẻ đẹp của hoa cỏ bốn mùa Nhật Bản. Vị ngọt dịu tinh tế là nốt nhạc đệm hoàn hảo khi nhấp một ngụm trà đậm vị khói ấm.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Nerikiri Mùa Hoa Anh Đào</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">65k</span>
+              </div>
+              <p class="menu-item-desc">Bánh đậu trắng mộc mạc, tạo hình cánh hoa đào Kyoto phớt hồng mềm dẻo.</p>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Daifuku Mochi Than Tre</span>
+                <span class="menu-item-line"></span>
+                <span class="menu-item-price">60k</span>
+              </div>
+              <p class="menu-item-desc">Vỏ mochi dẻo mịn từ bột than tre, nhân dâu tây tươi và đậu đỏ ngọt thanh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Booking Section -->
+    <section class="section booking-section" id="booking">
+      <div class="section-container">
+        <div class="booking-card">
+          <div class="booking-visual">
+            <div class="booking-decor-logo">幽玄</div>
+            <h3 class="booking-visual-title">Đặt Chỗ Đêm Nay</h3>
+            <p class="booking-visual-text">
+              Hãy để chúng tôi chuẩn bị một góc ngồi êm ái ngập tràn hương gỗ ấm và sương nhẹ cho buổi tối của bạn.
+            </p>
+            <div class="booking-info-item">
+              <span class="info-label">KHUNG GIỜ PHỤC VỤ</span>
+              <span class="info-val">18:00 - 02:00 Hàng Ngày</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">ĐỊA CHỈ KHÔNG GIAN</span>
+              <span class="info-val">12A Phố cổ Nhật Bản, Trúc Bạch, Ba Đình, Hà Nội</span>
+            </div>
+          </div>
+
+          <div class="booking-form-wrapper">
+            <form id="reservation-form">
+              <div class="form-group">
+                <label for="booking-name">Danh Xưng / Tên</label>
+                <input type="text" id="booking-name" required placeholder="Ví dụ: Nguyễn Văn A">
+              </div>
+
+              <div class="form-group">
+                <label for="booking-phone">Số Điện Thoại</label>
+                <input type="tel" id="booking-phone" required placeholder="Số liên lạc của bạn">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="booking-date">Chọn Ngày</label>
+                  <input type="date" id="booking-date" required>
+                </div>
+                <div class="form-group">
+                  <label for="booking-time">Chọn Giờ</label>
+                  <select id="booking-time" required>
+                    <option value="" disabled selected>Chọn khung giờ</option>
+                    <option value="18:00">18:00</option>
+                    <option value="19:00">19:00</option>
+                    <option value="20:00">20:00</option>
+                    <option value="21:00">21:00</option>
+                    <option value="22:00">22:00</option>
+                    <option value="23:00">23:00</option>
+                    <option value="00:00">00:00 (Sáng hôm sau)</option>
+                    <option value="01:00">01:00 (Sáng hôm sau)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-guests">Số Lượng Khách</label>
+                <select id="booking-guests" required>
+                  <option value="1">1 Người (Quầy Bar)</option>
+                  <option value="2" selected>2 Người (Thư giãn)</option>
+                  <option value="3-4">3 - 4 Người (Tatami Booth)</option>
+                  <option value="5+">Trên 5 Người (Bàn nhóm lớn)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-zone">Phân Khu Mong Muốn</label>
+                <select id="booking-zone">
+                  <option value="no-pref" selected>Không yêu cầu đặc biệt</option>
+                  <option value="bar">Quầy Bar Siphon (Tương tác Barista)</option>
+                  <option value="tatami">Phòng Tatami (Yên tĩnh, kín đáo)</option>
+                  <option value="engawa">Hàng hiên Engawa (Ngoài trời, lãng mạn)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-submit">
+                <span>XÁC NHẬN ĐẶT CHỖ</span>
+              </button>
+            </form>
+
+            <!-- Success State Overlay -->
+            <div class="booking-success" id="booking-success-screen">
+              <div class="success-enso">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" />
+                </svg>
+                <span class="success-icon">✓</span>
+              </div>
+              <h4>Đặt Bàn Thành Công!</h4>
+              <p>YŪGEN trân trọng cảm ơn quý khách. Chúng tôi sẽ liên hệ qua điện thoại để xác nhận thông tin đặt bàn trong vòng 10 phút tới.</p>
+              <button class="btn btn-secondary btn-sm" id="btn-reset-booking">ĐẶT BÀN KHÁC</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="footer">
+      <div class="section-container">
+        <div class="footer-grid">
+          <div class="footer-col brand">
+            <h4 class="footer-logo">YŪGEN COFFEE</h4>
+            <p class="footer-brand-desc">
+              Một không gian nghệ thuật cà phê ẩn mình ban đêm. Nơi bóng tối mang lại sự tĩnh lặng và hương vị khơi nguồn cảm xúc sâu kín nhất.
+            </p>
+          </div>
+          <div class="footer-col links">
+            <h5>Liên Kết</h5>
+            <ul>
+              <li><a href="#hero">Về Trang Đầu</a></li>
+              <li><a href="#intro">Triết Lý Thiết Kế</a></li>
+              <li><a href="#signature">Thức Uống Signature</a></li>
+              <li><a href="#space">Không Gian Quán</a></li>
+              <li><a href="#menu">Thực Đơn Đầy Đủ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col contact">
+            <h5>Liên Hệ</h5>
+            <p>Hotline: 0987.654.321</p>
+            <p>Email: contact@yugencoffee.vn</p>
+            <p>Địa chỉ: 12A Phố cổ Nhật Bản, Trúc Bạch, Ba Đình, Hà Nội</p>
+          </div>
+          <div class="footer-col social">
+            <h5>Đồng Điệu</h5>
+            <div class="social-icons">
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="TikTok">TT</a>
+            </div>
+            <p class="opening-status">Đang mở cửa • Đón khách đến 02:00</p>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2026 YŪGEN COFFEE. All Rights Reserved. Designed in Apple Minimalist & Futuristic Japanese style.</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Audio Element (Ambient Zen/Japanese Lo-Fi Coffee Shop Soundscape) -->
+  <audio id="ambient-audio" loop src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
+
+  <!-- Import JS Entrypoint -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
